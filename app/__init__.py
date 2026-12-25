@@ -68,8 +68,7 @@ def create_app():
         return User.query.get(int(user_id))
 
     app.register_blueprint(auth_bp)
-
-        with app.app_context():
+    with app.app_context():
         db.create_all()
 
         admin_username = os.environ.get('ADMIN_USERNAME')
