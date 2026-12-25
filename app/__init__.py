@@ -69,8 +69,15 @@ def create_app():
 
     app.register_blueprint(auth_bp)
 
-    with app.app_context():
+        with app.app_context():
         db.create_all()
+
+        admin_username = os.environ.get('ADMIN_USERNAME')
+        if admin_username:
+            user = User.query.filter_by(username=admin_username).first()
+            if user:
+                user.role = 'admin'
+                db.session.commit()
 
     @app.errorhandler(413)
     def file_too_large(e):
